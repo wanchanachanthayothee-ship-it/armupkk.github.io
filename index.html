@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+  <meta charset="utf-8">
+
+  <title>Bus GPS Sender</title>
+
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+</head>
+
+
+<body>
+
+  <h2>🚍 ระบบส่งตำแหน่งรถรับส่งนักเรียน</h2>
+
+  <button onclick="startTracking()">เริ่มส่งตำแหน่ง</button>
+
+  <p id="status">ยังไม่เริ่ม</p>
+
+
+  <script>
+
+   
+
+      appId: "1:690731791960:web:f6d19222d5ac0d22effc2d" var firebaseConfig = {
+
+      apiKey: "AIzaSyAgsswF1CUDfH-tPhajpMPT3QZbeK79oiA",
+
+      authDomain: "tupkk-bus-tracker.firebaseapp.com",
+
+      databaseURL: "https://tupkk-bus-tracker-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+      projectId: "tupkk-bus-tracker",
+
+      storageBucket: "tupkk-bus-tracker.appspot.com",
+
+      messagingSenderId: "690731791960",
+
+    };
+
+
+    firebase.initializeApp(firebaseConfig);
+
+    var db = firebase.database();
+
+
+    function startTracking() {
+
+      navigator.geolocation.watchPosition(
+
+        function(pos) {
+
+          db.ref("bus1/location").set({
+
+            lat: pos.coords.latitude,
+
+            lng: pos.coords.longitude,
+
+            speed: pos.coords.speed || 0,
+
+            time: Date.now()
+
+          });
+
+
+          document.getElementById("status").innerHTML =
+
+            "📍 ส่งตำแหน่งแล้ว<br>" +
+
+            pos.coords.latitude + ", " + pos.coords.longitude;
+
+        },
+
+        function(err) {
+
+          alert("ไม่สามารถเข้าถึง GPS ได้");
+
+        },
+
+        { enableHighAccuracy: true }
+
+      );
+
+    }
+
+  </script>
+
+</body>
+
+</html>
